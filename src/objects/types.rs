@@ -702,6 +702,9 @@ pub enum FrameEffect {
 
     /// Translucent Frame
     Translucent,
+
+    /// Surge Foil Frame
+    SurgeFoil,
 }
 
 impl std::fmt::Display for FrameEffect {
@@ -736,6 +739,7 @@ impl std::fmt::Display for FrameEffect {
             Self::FullArt => write!(f, "fullart"),
             Self::Borderless => write!(f, "borderless"),
             Self::Translucent => write!(f, "translucent"),
+            Self::SurgeFoil => write!(f, "surgefoil"),
         }
     }
 }
@@ -925,6 +929,12 @@ pub enum Language {
     /// Used on special Lord of the Rings and Hobbit cards
     #[serde(rename = "dw")]
     Dwarven,
+
+    /// Klingon language (Star Trek)
+    ///
+    /// Used on special Star Trek cards
+    #[serde(rename = "tlh")]
+    Klingon,
 }
 
 impl std::fmt::Display for Language {
@@ -949,6 +959,7 @@ impl std::fmt::Display for Language {
             Self::Phyrexian => write!(f, "ph"),
             Self::Quenya => write!(f, "qya"),
             Self::Dwarven => write!(f, "dw"),
+            Self::Klingon => write!(f, "tlh"),
         }
     }
 }
