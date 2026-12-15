@@ -15,8 +15,7 @@ If using the asynchronous clients, you'll need a runtime like `Tokio`
 ```toml
 [dependencies]
 
-scryone = "0.1.0"
-tokio = { version = "1", features = ["full"] }
+scryone = "0.2.6"
 ```
 
 Requesting a random card:
