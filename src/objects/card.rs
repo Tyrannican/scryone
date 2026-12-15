@@ -151,6 +151,10 @@ pub struct Card {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub game_changer: Option<bool>,
 
+    /// If `game_changer` is true, determines the type of game changer the card is
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub game_changer_category: Option<GameChangerCategory>,
+
     /// This card's hand modifier, if it is Vanguard card. This value will contain a delta such as
     /// `-1`
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -663,6 +667,26 @@ pub struct CardIdentifier {
     /// Collector number for a card
     #[serde(skip_serializing_if = "Option::is_none")]
     pub collector_number: Option<String>,
+}
+
+/// Card Identifiers for searching for Collections in the API
+#[derive(Deserialize, Serialize, Debug, Clone, Copy, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum GameChangerCategory {
+    /// Card is a Combo Piece
+    Combo,
+
+    /// Card enabled fast access to mana
+    FastMana,
+
+    /// Card disrupts the field in a major way
+    Disruption,
+
+    /// Card gives an early advantage
+    Advantage,
+
+    /// Card allows for fetching a specific card
+    Tutor,
 }
 
 fn parse_mana_cost_opt<'de, D>(deserializer: D) -> Result<Option<Vec<CostSymbol>>, D::Error>
