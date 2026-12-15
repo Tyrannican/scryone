@@ -1,3 +1,9 @@
+# 0.2.6
+
+* Added support for `game_changer_category`
+* Added support for `Klingon` language
+* Added support for `surgefoil` Card Frames
+
 # 0.2.5
 
 * Added support for `transluscent` Card Frames
